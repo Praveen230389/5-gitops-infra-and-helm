@@ -1,0 +1,51 @@
+# Ready-to-use Helm values for installing Cluster Controllers via Terraform / Jenkins / Helm
+
+awsLoadBalancerController:
+  clusterName: ecommerce-prod-eks
+  region: ap-south-1
+  serviceAccount:
+    create: true
+    name: aws-load-balancer-controller
+    annotations:
+      eks.amazonaws.com/role-arn: "arn:aws:iam::<ACCOUNT_ID>:role/ecommerce-prod-eks-alb-controller-role"
+
+karpenter:
+  settings:
+    clusterName: ecommerce-prod-eks
+    interruptionQueue: ecommerce-prod-eks-karpenter-interruption
+  serviceAccount:
+    annotations:
+      eks.amazonaws.com/role-arn: "arn:aws:iam::<ACCOUNT_ID>:role/ecommerce-prod-eks-karpenter-controller"
+  replicas: 1
+
+externalSecretsOperator:
+  installCRDs: true
+  replicaCount: 1
+
+kyverno:
+  admissionController:
+    replicas: 1
+  backgroundController:
+    replicas: 1
+
+kubePrometheusStack:
+  grafana:
+    enabled: true
+    persistence:
+      enabled: false
+  prometheus:
+    prometheusSpec:
+      retention: 3d
+      resources:
+        requests:
+          cpu: 150m
+          memory: 512Mi
+
+# Optional Service Mesh Toggle (Istio mTLS between microservices)
+serviceMesh:
+  enabled: false
+  provider: istio
+  istio:
+    profile: ambient
+    mtlsMode: STRICT
+    injectNamespaces: ["prod"]

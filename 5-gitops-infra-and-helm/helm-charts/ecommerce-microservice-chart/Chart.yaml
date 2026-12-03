@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ecommerce-microservice-chart
+description: Enterprise reusable Helm chart for all 4 E-Commerce microservices
+type: application
+version: 2.0.0
+appVersion: "2.0.0"

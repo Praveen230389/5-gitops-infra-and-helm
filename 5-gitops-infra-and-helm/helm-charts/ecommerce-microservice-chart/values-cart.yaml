@@ -1,0 +1,49 @@
+appName: cart-service
+serviceName: cart-service-svc
+replicaCount: 2
+
+image:
+  repository: "<ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/ecommerce-cart-service"
+  tag: "init-00000001-1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8002
+  targetPort: 8002
+
+containerPort: 8002
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop: ["ALL"]
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+probes:
+  livenessPath: /health
+  readinessPath: /ready
+  initialDelaySeconds: 6
+  periodSeconds: 10
+
+ingress:
+  enabled: false
+
+networkPolicy:
+  enabled: true
+  allowFromVpcCidr: false
+  allowedCallerApp: frontend
+
+externalSecret:
+  enabled: false

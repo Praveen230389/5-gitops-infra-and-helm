@@ -1,0 +1,52 @@
+appName: order-payment
+serviceName: order-payment-svc
+replicaCount: 2
+
+image:
+  repository: "457518777735.dkr.ecr.ap-south-1.amazonaws.com/ecommerce-order-payment"
+  tag: "init-00000001-1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8003
+  targetPort: 8003
+
+containerPort: 8003
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+resources:
+  requests:
+    cpu: 150m
+    memory: 192Mi
+  limits:
+    cpu: 400m
+    memory: 384Mi
+
+probes:
+  livenessPath: /health
+  readinessPath: /ready
+  initialDelaySeconds: 8
+  periodSeconds: 10
+
+ingress:
+  enabled: false
+
+networkPolicy:
+  enabled: true
+  allowFromVpcCidr: false
+  allowedCallerApp: frontend
+
+externalSecret:
+  enabled: true
+  secretStoreName: aws-secretsmanager-store
+  targetSecretName: ecommerce-db-secret
+  remoteSecretKey: ecommerce/prod/db-credentials

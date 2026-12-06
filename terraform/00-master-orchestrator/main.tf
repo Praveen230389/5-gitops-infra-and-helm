@@ -134,10 +134,13 @@ resource "null_resource" "layer_08_gitops_bootstrap" {
   provisioner "local-exec" {
     when    = destroy
     command = <<-EOT
+      aws eks update-kubeconfig --region ap-south-1 --name ecommerce-prod-eks 2>/dev/null || true
+      kubectl delete ingress --all -n prod --ignore-not-found=true || true
       kubectl delete applicationset ecommerce-microservices -n argocd --ignore-not-found=true || true
       kubectl delete application cluster-addons-policies -n argocd --ignore-not-found=true || true
       kubectl delete nodepools --all --ignore-not-found=true || true
       kubectl delete nodeclaims --all --ignore-not-found=true || true
+      sleep 25
     EOT
   }
 }

@@ -43,7 +43,7 @@ kubePrometheusStack:
 
 # Optional Service Mesh Toggle (Istio mTLS between microservices)
 serviceMesh:
-  enabled: false
+  enabled: true
   provider: istio
   istio:
     profile: ambient

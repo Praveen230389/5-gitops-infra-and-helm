@@ -67,6 +67,6 @@ output "oidc_provider_url" { value = module.eks.oidc_provider_url }
 
 resource "null_resource" "ec2_spot_slr" {
   provisioner "local-exec" {
-    command = "aws iam create-service-linked-role --aws-service-name https://amazonaws.com 2>/dev/null || true"
+    command = "aws iam create-service-linked-role --aws-service-name spot.amazonaws.com 2>/dev/null || true"
   }
 }

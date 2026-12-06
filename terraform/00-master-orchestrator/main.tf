@@ -121,7 +121,7 @@ resource "terraform_data" "layer_07_eks_addons_helm" {
 }
 
 resource "null_resource" "layer_08_gitops_bootstrap" {
-  depends_on = [null_resource.layer_07_eks_addons_helm]
+  depends_on = [terraform_data.layer_07_eks_addons_helm]
 
   provisioner "local-exec" {
     command = <<-EOT

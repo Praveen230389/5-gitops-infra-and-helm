@@ -54,3 +54,9 @@ output "alb_controller_role_arn" { value = module.iam_irsa.alb_controller_role_a
 output "eso_role_arn" { value = module.iam_irsa.eso_role_arn }
 output "karpenter_controller_role_arn" { value = module.iam_irsa.karpenter_controller_role_arn }
 output "karpenter_interruption_queue_name" { value = module.iam_irsa.karpenter_interruption_queue_name }
+
+resource "null_resource" "karpenter_node_access_entry" {
+  provisioner "local-exec" {
+    command = "aws eks create-access-entry --region ap-south-1 --cluster-name ecommerce-prod-eks --principal-arn arn:aws:iam::457518777735:role/KarpenterNodeRole-ecommerce-prod-eks --type EC2_LINUX 2>/dev/null || true"
+  }
+}

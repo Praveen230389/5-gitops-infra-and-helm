@@ -66,7 +66,7 @@ data "terraform_remote_state" "eks" {
 
 module "paid_addons" {
   source                 = "../modules/paid-addons"
-  cluster_name           = data.terraform_remote_state.eks.outputs.cluster_name
+  cluster_name           = try(data.terraform_remote_state.eks.outputs.cluster_name, "ecommerce-prod-eks")
   vpc_id                 = data.terraform_remote_state.network.outputs.vpc_id
   vpc_cidr               = data.terraform_remote_state.network.outputs.vpc_cidr
   public_subnet_id       = data.terraform_remote_state.network.outputs.public_subnet_ids[0]

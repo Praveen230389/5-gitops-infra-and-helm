@@ -64,3 +64,9 @@ output "cluster_endpoint" { value = module.eks.cluster_endpoint }
 output "cluster_security_group_id" { value = module.eks.cluster_security_group_id }
 output "oidc_provider_arn" { value = module.eks.oidc_provider_arn }
 output "oidc_provider_url" { value = module.eks.oidc_provider_url }
+
+resource "null_resource" "ec2_spot_slr" {
+  provisioner "local-exec" {
+    command = "aws iam create-service-linked-role --aws-service-name https://amazonaws.com 2>/dev/null || true"
+  }
+}

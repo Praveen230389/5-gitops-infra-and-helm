@@ -4,6 +4,8 @@ metadata:
   name: ecommerce-node-class
 spec:
   amiFamily: AL2023
+  amiSelectorTerms:
+    - alias: al2023@latest
   role: KarpenterNodeRole-ecommerce-prod-eks
   subnetSelectorTerms:
     - tags:

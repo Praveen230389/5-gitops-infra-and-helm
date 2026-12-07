@@ -125,6 +125,7 @@ resource "helm_release" "kyverno" {
   name             = "kyverno"
   repository       = local.repo_kyverno
   chart            = "kyverno"
+  disable_webhooks = true
   namespace        = "kyverno"
   create_namespace = true
   version          = "3.3.3"

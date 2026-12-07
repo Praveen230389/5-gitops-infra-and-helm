@@ -126,6 +126,9 @@ resource "null_resource" "layer_08_gitops_bootstrap" {
   provisioner "local-exec" {
     command = <<-EOT
       aws eks update-kubeconfig --region ap-south-1 --name ecommerce-prod-eks
+      kubectl create namespace devops-tools 2>/dev/null || true
+      kubectl create serviceaccount jenkins-ci-sa -n devops-tools 2>/dev/null || true
+      kubectl annotate serviceaccount jenkins-ci-sa -n devops-tools "eks.https://amazonaws.com" --overwrite
       kubectl apply -f "${path.module}/../../helm-charts/cluster-addons/karpenter-nodepool.yaml"
       kubectl apply -f "${path.module}/../../argocd/argocd-applications.yaml"
     EOT

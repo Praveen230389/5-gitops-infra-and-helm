@@ -239,3 +239,34 @@ resource "helm_release" "cert_manager" {
     value = "true"
   }
 }
+
+resource "helm_release" "jenkins" {
+  name             = "jenkins"
+  repository       = "https://charts.jenkins.io"
+  chart            = "jenkins"
+  namespace        = "devops-tools"
+  create_namespace = true
+  wait             = false
+  values = [yamlencode({
+    controller     = { serviceType = "ClusterIP" }
+    persistence    = { size = "10Gi", storageClass = "gp2" }
+    serviceAccount = { create = false, name = "jenkins-ci-sa" }
+  })]
+}
+
+resource "helm_release" "sonarqube" {
+  name             = "sonarqube"
+  repository       = "https://SonarSource.github.io/helm-chart-sonarqube"
+  chart            = "sonarqube"
+  namespace        = "devops-tools"
+  create_namespace = true
+  wait             = false
+  values = [yamlencode({
+    community          = { enabled = true }
+    service            = { type = "ClusterIP" }
+    monitoringPasscode = "SonarMonitor2026"
+    persistence        = { enabled = true, size = "10Gi", storageClass = "gp2" }
+    resources          = { requests = { cpu = "500m", memory = "2Gi" } }
+    postgresql         = { persistence = { storageClass = "gp2" } }
+  })]
+}

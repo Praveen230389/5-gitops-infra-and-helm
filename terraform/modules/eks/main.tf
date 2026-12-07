@@ -101,9 +101,9 @@ resource "aws_eks_node_group" "base_system" {
   disk_size       = 20
 
   scaling_config {
-    desired_size = 3
+    desired_size = 4
     min_size     = 1
-    max_size     = 3
+    max_size     = 5
   }
 
   depends_on = [

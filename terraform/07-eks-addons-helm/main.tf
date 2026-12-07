@@ -136,6 +136,7 @@ resource "helm_release" "kyverno" {
 
 # 4. Karpenter v1 Autoscaler
 resource "helm_release" "karpenter" {
+  depends_on       = [helm_release.aws_load_balancer_controller]
   name             = "karpenter"
   repository       = "oci://public.ecr.aws/karpenter"
   chart            = "karpenter"
@@ -218,6 +219,7 @@ resource "helm_release" "kube_green" {
   name             = "kube-green"
   repository       = local.repo_kubegreen
   chart            = "kube-green"
+  wait             = false
   namespace        = "kube-green"
   create_namespace = true
   depends_on       = [helm_release.cert_manager]

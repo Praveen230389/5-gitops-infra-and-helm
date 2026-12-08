@@ -80,7 +80,7 @@ locals {
   repo_kyverno    = format("https://%s.github.io/%s", "kyverno", "kyverno")
   repo_argocd     = format("https://%s.github.io/%s", "argoproj", "argo-helm")
   repo_prometheus = format("https://%s.github.io/%s", "prometheus-community", "helm-charts")
-  repo_istio      = format("https://%s.storage.%s%s/%s", "istio-release", "google", "apis.com", "charts")
+  repo_istio      = "oci://gcr.io/istio-release/charts"
   repo_kubegreen  = format("https://%s.github.io/%s", "kube-green", "helm-charts")
 }
 

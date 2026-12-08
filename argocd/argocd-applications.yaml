@@ -7,13 +7,13 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Praveen230389/5-gitops-infra-and-helm.git
+    repoURL: https://github.com
     targetRevision: main
     path: helm-charts/cluster-addons
     directory:
       include: "{kyverno-policies.yaml,karpenter-nodepool.yaml}"
   destination:
-    server: https://kubernetes.default.svc
+    server: https://default.svc
     namespace: prod
   syncPolicy:
     automated:
@@ -23,6 +23,40 @@ spec:
       - "CreateNamespace=true"
       - "ServerSideApply=true"
       - "SkipDryRunOnMissingResource=true"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: ecommerce-dev-microservices
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: dev-frontend
+            valuesFile: values-frontend-dev.yaml
+          - name: dev-product-catalog
+            valuesFile: values-catalog-dev.yaml
+  template:
+    metadata:
+      name: "{{name}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com
+        targetRevision: dev
+        path: helm-charts/ecommerce-microservice-chart
+        helm:
+          valueFiles:
+            - "{{valuesFile}}"
+      destination:
+        server: https://default.svc
+        namespace: dev
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions: ["CreateNamespace=true"]
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
@@ -37,24 +71,20 @@ spec:
             valuesFile: values-frontend.yaml
           - name: ecommerce-product-catalog
             valuesFile: values-catalog.yaml
-#           - name: ecommerce-cart-service
-#             valuesFile: values-cart.yaml
-#           - name: ecommerce-order-payment
-#             valuesFile: values-orders.yaml
   template:
     metadata:
       name: "{{name}}"
     spec:
       project: default
       source:
-        repoURL: https://github.com/Praveen230389/5-gitops-infra-and-helm.git
+        repoURL: https://github.com
         targetRevision: main
         path: helm-charts/ecommerce-microservice-chart
         helm:
           valueFiles:
             - "{{valuesFile}}"
       destination:
-        server: https://kubernetes.default.svc
+        server: https://default.svc
         namespace: prod
       syncPolicy:
         automated:

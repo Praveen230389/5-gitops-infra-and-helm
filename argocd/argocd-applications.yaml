@@ -7,13 +7,13 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.com/Praveen230389/5-gitops-infra-and-helm.git
     targetRevision: main
     path: helm-charts/cluster-addons
     directory:
       include: "{kyverno-policies.yaml,karpenter-nodepool.yaml}"
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: prod
   syncPolicy:
     automated:
@@ -43,14 +43,14 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com
+        repoURL: https://github.com/Praveen230389/5-gitops-infra-and-helm.git
         targetRevision: dev
         path: helm-charts/ecommerce-microservice-chart
         helm:
           valueFiles:
             - "{{valuesFile}}"
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: dev
       syncPolicy:
         automated:
@@ -77,14 +77,14 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com
+        repoURL: https://github.com/Praveen230389/5-gitops-infra-and-helm.git
         targetRevision: main
         path: helm-charts/ecommerce-microservice-chart
         helm:
           valueFiles:
             - "{{valuesFile}}"
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: prod
       syncPolicy:
         automated:

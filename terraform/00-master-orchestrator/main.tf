@@ -143,6 +143,7 @@ resource "null_resource" "layer_08_gitops_bootstrap" {
       kubectl delete application cluster-addons-policies -n argocd --ignore-not-found=true || true
       kubectl delete nodepools --all --ignore-not-found=true || true
       kubectl delete nodeclaims --all --ignore-not-found=true || true
+      kubectl delete ns dev devops-tools --ignore-not-found=true || true
       sleep 25
     EOT
   }
